@@ -1,0 +1,128 @@
+<div class="payment-page">
+      <div class="payment-container">
+        <div class="payment-header">
+          <h1>💳 Paiement en Ligne</h1>
+          <p>Effectuez vos paiements facilement et en toute sécurité</p>
+        </div>
+
+        <div class="payment-methods">
+          <div 
+            class="payment-method" 
+            [class.active]="selectedMethod === 'momo'"
+            (click)="selectMethod('momo')">
+            <div class="method-logo momo">MTN</div>
+            <p><strong>Mobile Money</strong></p>
+          </div>
+          <div 
+            class="payment-method" 
+            [class.active]="selectedMethod === 'orange'"
+            (click)="selectMethod('orange')">
+            <div class="method-logo orange">Orange</div>
+            <p><strong>Orange Money</strong></p>
+          </div>
+        </div>
+
+        <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()" class="payment-form">
+          <div class="form-group">
+            <label for="service">Service / Prestation *</label>
+            <select id="service" formControlName="service" class="form-control">
+              <option value="">Sélectionnez un service</option>
+              <option value="consultation">Consultation</option>
+              <option value="urgence">Urgence</option>
+              <option value="labo">Analyses laboratoire</option>
+              <option value="pharmacie">Pharmacie</option>
+              <option value="hospitalisation">Hospitalisation</option>
+              <option value="autre">Autre</option>
+            </select>
+            <div class="error" *ngIf="paymentForm.get('service')?.invalid && paymentForm.get('service')?.touched">
+              Veuillez sélectionner un service
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Montant (FCFA) *</label>
+            <input 
+              type="number" 
+              id="amount" 
+              formControlName="amount" 
+              class="form-control"
+              placeholder="Ex: 10000">
+            <div class="error" *ngIf="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched">
+              Montant minimum: 100 FCFA
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Numéro de téléphone *</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              formControlName="phone" 
+              class="form-control"
+              placeholder="Ex: 237 6XX XXX XXX">
+            <div class="error" *ngIf="paymentForm.get('phone')?.invalid && paymentForm.get('phone')?.touched">
+              Numéro de téléphone invalide
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Nom complet *</label>
+            <input 
+              type="text" 
+              id="name" 
+              formControlName="name" 
+              class="form-control"
+              placeholder="Votre nom">
+            <div class="error" *ngIf="paymentForm.get('name')?.invalid && paymentForm.get('name')?.touched">
+              Le nom est requis
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email (optionnel)</label>
+            <input 
+              type="email" 
+              id="email" 
+              formControlName="email" 
+              class="form-control"
+              placeholder="votre@email.com">
+          </div>
+
+          <button 
+            type="submit" 
+            class="btn-submit"
+            [disabled]="paymentForm.invalid || loading">
+            <span *ngIf="!loading">Générer le QR Code de paiement</span>
+            <span *ngIf="loading">Traitement en cours...</span>
+          </button>
+        </form>
+
+        <div class="qr-section" *ngIf="paymentResponse">
+          <div class="success-message" *ngIf="paymentResponse.success">
+            <h3>✅ Paiement initié avec succès!</h3>
+            <p>ID Transaction: <strong>{{ paymentResponse.transactionId }}</strong></p>
+          </div>
+
+          <div class="qr-code-container">
+            <h4>Scannez ce QR Code pour payer</h4>
+            <div class="qr-code">
+              <img *ngIf="paymentResponse.qrCode" 
+                   [src]="paymentResponse.qrCode" 
+                   alt="QR Code">
+              <div *ngIf="!paymentResponse.qrCode" class="qr-placeholder">
+                QR Code sera généré ici
+              </div>
+            </div>
+            <div class="payment-info">
+              <p><strong>Montant:</strong> {{ paymentForm.get('amount')?.value }} FCFA</p>
+              <p><strong>Méthode:</strong> {{ getMethodName() }}</p>
+            </div>
+            <p class="instruction">Ouvrez votre application mobile money et scannez ce code</p>
+          </div>
+
+          <div class="error-message" *ngIf="!paymentResponse.success">
+            <p>❌ {{ paymentResponse.message }}</p>
+          </div>
+        </div>
+      </div>
+    </div>

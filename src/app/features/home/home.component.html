@@ -1,0 +1,33 @@
+<div class="home">
+      <section class="hero">
+        <div class="hero-container">
+          <div class="hero-content">
+            <h1>Votre Santé, Notre Priorité</h1>
+            <p>Centre hospitalier moderne offrant des soins de qualité avec une équipe médicale d'excellence et des équipements de pointe.</p>
+            <div class="hero-buttons">
+              <a routerLink="/payment" class="btn-primary">Payer en ligne</a>
+              <a routerLink="/services" class="btn-secondary">Nos Services</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <!-- SVG illustration -->
+          </div>
+        </div>
+      </section>
+
+      <section class="services">
+        <div class="container">
+          <div class="section-title">
+            <h2>Nos Services</h2>
+            <p>Des soins médicaux complets pour toute la famille</p>
+          </div>
+          <div class="services-grid">
+            <div class="service-card" *ngFor="let service of services">
+              <div class="service-icon">{{ service.icon }}</div>
+              <h3>{{ service.name }}</h3>
+              <p>{{ service.description }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
